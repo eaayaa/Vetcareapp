@@ -1,0 +1,7 @@
+@model StatutConsultation
+@switch (Model)
+{
+    case StatutConsultation.Planifiee: <span class="badge bg-primary">Planifiée</span> break;
+    case StatutConsultation.Terminee: <span class="badge bg-success">Terminée</span> break;
+    default: <span class="badge bg-secondary">Annulée</span> break;
+}

@@ -1,0 +1,26 @@
+@model IEnumerable<Animal>
+@{ ViewData["Title"] = "Animaux"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Animaux</h1>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i> Ajouter</a>
+</div>
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-5"><input type="text" name="recherche" value="@ViewBag.Recherche" class="form-control" placeholder="Nom ou n° de puce" /></div>
+    <div class="col-md-4"><select name="espece" class="form-select" asp-items="(SelectList)ViewBag.Especes"><option value="">Toutes les espèces</option></select></div>
+    <div class="col-md-3"><button class="btn btn-primary" type="submit">Rechercher</button> <a asp-action="Index" class="btn btn-outline-secondary">Réinitialiser</a></div>
+</form>
+<table class="table table-striped table-hover bg-white align-middle">
+    <thead><tr><th>Nom</th><th>Espèce</th><th>Race</th><th>Âge</th><th>Poids</th><th>N° puce</th><th>Propriétaire</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr><td>@a.Nom</td><td>@a.Espece</td><td>@a.Race</td><td>@a.AgeFormate</td><td>@a.PoidsKg kg</td><td>@a.NumeroPuce</td><td>@a.Proprietaire.NomComplet</td>
+            <td class="text-end">
+                <a asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-info">Carnet</a>
+                <a asp-action="Edit" asp-route-id="@a.Id" class="btn btn-sm btn-outline-primary">Modifier</a>
+                <a asp-action="Delete" asp-route-id="@a.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+            </td></tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="8" class="text-center text-muted">Aucun animal trouvé.</td></tr> }
+    </tbody>
+</table>

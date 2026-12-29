@@ -1,0 +1,36 @@
+@model IEnumerable<Consultation>
+@{ ViewData["Title"] = "Consultations"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Consultations</h1>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-calendar-plus"></i> Planifier</a>
+</div>
+<table class="table table-striped table-hover bg-white align-middle">
+    <thead><tr><th>Date et heure</th><th>Animal</th><th>Vétérinaire</th><th>Motif</th><th>Montant</th><th>Statut</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>@c.DateHeure.ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@c.Animal.Nom <small class="text-muted">(@c.Animal.Proprietaire.NomComplet)</small></td>
+            <td>Dr @c.Veterinaire.NomComplet</td>
+            <td>@c.Motif</td>
+            <td>@c.MontantTotal.ToString("N2")</td>
+            <td><partial name="_StatutBadge" model="c.Statut" /></td>
+            <td class="text-end">
+            @if (c.Statut == StatutConsultation.Planifiee)
+            {
+                <a asp-action="Cloturer" asp-route-id="@c.Id" class="btn btn-sm btn-outline-success">Clôturer</a>
+                <form asp-action="Annuler" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Annuler cette consultation ?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Annuler</button>
+                </form>
+            }
+            else
+            {
+                <span class="text-muted"><i class="bi bi-lock"></i> Verrouillée</span>
+            }
+            </td>
+        </tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="7" class="text-center text-muted">Aucune consultation.</td></tr> }
+    </tbody>
+</table>

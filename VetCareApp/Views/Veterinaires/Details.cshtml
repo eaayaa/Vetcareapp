@@ -1,0 +1,26 @@
+@model Veterinaire
+@{
+    ViewData["Title"] = "Détails vétérinaire";
+    var aVenir = (List<Consultation>)ViewBag.AVenir;
+}
+<h1 class="h3 mb-3">Dr @Model.NomComplet</h1>
+<div class="card mb-4"><div class="card-body">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Matricule</dt><dd class="col-sm-9">@Model.Matricule</dd>
+        <dt class="col-sm-3">Spécialité</dt><dd class="col-sm-9">@Model.Specialite</dd>
+        <dt class="col-sm-3">Téléphone</dt><dd class="col-sm-9">@Model.Telephone</dd>
+        <dt class="col-sm-3">E-mail</dt><dd class="col-sm-9">@Model.Email</dd>
+    </dl></div></div>
+<h2 class="h5">Agenda : consultations à venir</h2>
+<table class="table table-striped bg-white">
+    <thead><tr><th>Date et heure</th><th>Animal</th><th>Propriétaire</th><th>Motif</th><th>Statut</th></tr></thead>
+    <tbody>
+    @foreach (var c in aVenir)
+    {
+        <tr><td>@c.DateHeure.ToString("dd/MM/yyyy HH:mm")</td><td>@c.Animal.Nom</td><td>@c.Animal.Proprietaire.NomComplet</td><td>@c.Motif</td>
+            <td><partial name="_StatutBadge" model="c.Statut" /></td></tr>
+    }
+    @if (!aVenir.Any()) { <tr><td colspan="5" class="text-muted text-center">Aucune consultation à venir.</td></tr> }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

@@ -1,0 +1,31 @@
+@model IEnumerable<Consultation>
+@{ ViewData["Title"] = "Tableau de bord"; }
+<h1 class="h3 mb-4">Tableau de bord</h1>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card text-bg-primary h-100"><div class="card-body"><div class="small">Propriétaires</div><div class="display-6">@ViewBag.NbProprietaires</div></div></div></div>
+    <div class="col-md-3"><div class="card text-bg-success h-100"><div class="card-body"><div class="small">Vétérinaires</div><div class="display-6">@ViewBag.NbVeterinaires</div></div></div></div>
+    <div class="col-md-3"><div class="card text-bg-warning h-100"><div class="card-body"><div class="small">Animaux</div><div class="display-6">@ViewBag.NbAnimaux</div></div></div></div>
+    <div class="col-md-3"><div class="card text-bg-info h-100"><div class="card-body"><div class="small">Chiffre d'affaires du mois</div><div class="display-6">@(((decimal)ViewBag.ChiffreAffaires).ToString("N2")) MAD</div></div></div></div>
+</div>
+<div class="card">
+    <div class="card-header fw-bold">Consultations du jour</div>
+    <div class="table-responsive">
+    <table class="table table-hover mb-0 align-middle">
+        <thead><tr><th>Heure</th><th>Animal</th><th>Propriétaire</th><th>Vétérinaire</th><th>Motif</th><th>Statut</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.DateHeure.ToString("HH:mm")</td>
+                <td>@c.Animal.Nom</td>
+                <td>@c.Animal.Proprietaire.NomComplet</td>
+                <td>Dr @c.Veterinaire.NomComplet</td>
+                <td>@c.Motif</td>
+                <td><partial name="_StatutBadge" model="c.Statut" /></td>
+            </tr>
+        }
+        @if (!Model.Any()) { <tr><td colspan="6" class="text-center text-muted py-3">Aucune consultation aujourd'hui.</td></tr> }
+        </tbody>
+    </table>
+    </div>
+</div>

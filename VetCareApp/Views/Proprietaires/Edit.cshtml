@@ -1,0 +1,18 @@
+@model Proprietaire
+@{ ViewData["Title"] = "Edit"; }
+<h1 class="h3 mb-3">Edit - Proprietaire</h1>
+<form asp-action="Edit" class="row g-3 bg-white p-4 rounded border">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="col-md-6"><label asp-for="Nom" class="form-label"></label><input asp-for="Nom" class="form-control" /><span asp-validation-for="Nom" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Prenom" class="form-label"></label><input asp-for="Prenom" class="form-control" /><span asp-validation-for="Prenom" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Telephone" class="form-label"></label><input asp-for="Telephone" class="form-control" /><span asp-validation-for="Telephone" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div class="col-md-8"><label asp-for="Adresse" class="form-label"></label><input asp-for="Adresse" class="form-control" /><span asp-validation-for="Adresse" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="DateInscription" class="form-label"></label><input asp-for="DateInscription" class="form-control" /><span asp-validation-for="DateInscription" class="text-danger"></span></div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-success">Enregistrer</button>
+        <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

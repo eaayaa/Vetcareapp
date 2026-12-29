@@ -1,0 +1,17 @@
+@model Animal
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ ViewData["Title"] = "Create animal"; }
+<h1 class="h3 mb-3">Create - Animal</h1>
+<form asp-action="Create" class="row g-3 bg-white p-4 rounded border">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    
+    <div class="col-md-6"><label asp-for="Nom" class="form-label"></label><input asp-for="Nom" class="form-control" /><span asp-validation-for="Nom" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="ProprietaireId" class="form-label"></label><select asp-for="ProprietaireId" class="form-select" asp-items="(SelectList)ViewBag.ProprietaireId"></select><span asp-validation-for="ProprietaireId" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Espece" class="form-label"></label><input asp-for="Espece" class="form-control" /><span asp-validation-for="Espece" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="Race" class="form-label"></label><input asp-for="Race" class="form-control" /><span asp-validation-for="Race" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="NumeroPuce" class="form-label"></label><input asp-for="NumeroPuce" class="form-control" /><span asp-validation-for="NumeroPuce" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="DateNaissance" class="form-label"></label><input asp-for="DateNaissance" class="form-control" /><span asp-validation-for="DateNaissance" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="PoidsKg" class="form-label"></label><input asp-for="PoidsKg" class="form-control" /><span asp-validation-for="PoidsKg" class="text-danger"></span></div>
+    <div class="col-12"><button type="submit" class="btn btn-success">Enregistrer</button> <a asp-action="Index" class="btn btn-secondary">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

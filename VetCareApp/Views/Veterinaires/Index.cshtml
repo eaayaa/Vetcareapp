@@ -1,0 +1,22 @@
+@model IEnumerable<Veterinaire>
+@{ ViewData["Title"] = "Vétérinaires"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Vétérinaires</h1>
+    <a asp-action="Create" class="btn btn-success"><i class="bi bi-plus-lg"></i> Ajouter</a>
+</div>
+<table class="table table-striped table-hover bg-white align-middle">
+    <thead><tr><th>Nom complet</th><th>Téléphone</th><th>E-mail</th><th>Matricule</th><th>Spécialité</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.NomComplet</td><td>@item.Telephone</td><td>@item.Email</td><td>@item.Matricule</td><td>@item.Specialite</td>
+            <td class="text-end">
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Détails</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Modifier</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Supprimer</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

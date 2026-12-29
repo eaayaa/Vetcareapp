@@ -1,0 +1,13 @@
+@model Consultation
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{ ViewData["Title"] = "Planifier une consultation"; }
+<h1 class="h3 mb-3">Planifier une consultation</h1>
+<form asp-action="Create" class="row g-3 bg-white p-4 rounded border">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="col-md-6"><label asp-for="AnimalId" class="form-label"></label><select asp-for="AnimalId" class="form-select" asp-items="(SelectList)ViewBag.AnimalId"></select><span asp-validation-for="AnimalId" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="VeterinaireId" class="form-label"></label><select asp-for="VeterinaireId" class="form-select" asp-items="(SelectList)ViewBag.VeterinaireId"></select><span asp-validation-for="VeterinaireId" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="DateHeure" class="form-label"></label><input asp-for="DateHeure" class="form-control" /><span asp-validation-for="DateHeure" class="text-danger"></span></div>
+    <div class="col-md-8"><label asp-for="Motif" class="form-label"></label><input asp-for="Motif" class="form-control" /><span asp-validation-for="Motif" class="text-danger"></span></div>
+    <div class="col-12"><button type="submit" class="btn btn-success">Planifier</button> <a asp-action="Index" class="btn btn-secondary">Annuler</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

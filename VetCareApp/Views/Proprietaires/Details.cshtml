@@ -1,0 +1,28 @@
+@model Proprietaire
+@{ ViewData["Title"] = "Détails propriétaire"; }
+<h1 class="h3 mb-3">@Model.NomComplet</h1>
+<div class="row g-3 mb-4">
+    <div class="col-md-8"><div class="card"><div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-4">Téléphone</dt><dd class="col-sm-8">@Model.Telephone</dd>
+            <dt class="col-sm-4">E-mail</dt><dd class="col-sm-8">@Model.Email</dd>
+            <dt class="col-sm-4">Adresse</dt><dd class="col-sm-8">@Model.Adresse</dd>
+            <dt class="col-sm-4">Inscrit le</dt><dd class="col-sm-8">@Model.DateInscription.ToString("dd/MM/yyyy")</dd>
+        </dl></div></div></div>
+    <div class="col-md-4"><div class="card text-bg-success h-100"><div class="card-body">
+        <div class="small">Total cumulé réglé</div>
+        <div class="display-6">@(((decimal)ViewBag.TotalRegle).ToString("N2")) MAD</div></div></div></div>
+</div>
+<h2 class="h5">Animaux</h2>
+<table class="table table-striped bg-white">
+    <thead><tr><th>Nom</th><th>Espèce</th><th>Race</th><th>Âge</th><th>Poids</th><th>N° puce</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var a in Model.Animaux)
+    {
+        <tr><td>@a.Nom</td><td>@a.Espece</td><td>@a.Race</td><td>@a.AgeFormate</td><td>@a.PoidsKg kg</td><td>@a.NumeroPuce</td>
+            <td><a asp-controller="Animaux" asp-action="Details" asp-route-id="@a.Id" class="btn btn-sm btn-outline-info">Carnet</a></td></tr>
+    }
+    @if (!Model.Animaux.Any()) { <tr><td colspan="7" class="text-muted text-center">Aucun animal.</td></tr> }
+    </tbody>
+</table>
+<a asp-action="Index" class="btn btn-secondary">Retour</a>

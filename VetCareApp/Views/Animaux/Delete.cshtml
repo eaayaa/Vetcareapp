@@ -1,0 +1,10 @@
+@model Animal
+@{ ViewData["Title"] = "Supprimer animal"; }
+<h1 class="h3 mb-3">Supprimer un animal</h1>
+@if (ViewBag.ErreurSuppression != null) { <div class="alert alert-danger">@ViewBag.ErreurSuppression</div> }
+<div class="alert alert-warning">Supprimer <strong>@Model.Nom</strong> (@Model.Espece, propriétaire : @Model.Proprietaire.NomComplet) ?</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Retour</a>
+</form>

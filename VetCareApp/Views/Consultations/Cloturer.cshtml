@@ -1,0 +1,19 @@
+@model Consultation
+@{ ViewData["Title"] = "Clôturer la consultation"; }
+<h1 class="h3 mb-3">Clôture médicale et facturation</h1>
+<div class="card mb-3"><div class="card-header fw-bold">Résumé du rendez-vous</div><div class="card-body">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Date et heure</dt><dd class="col-sm-9">@Model.DateHeure.ToString("dd/MM/yyyy HH:mm")</dd>
+        <dt class="col-sm-3">Animal</dt><dd class="col-sm-9">@Model.Animal.Nom (@Model.Animal.Espece)</dd>
+        <dt class="col-sm-3">Vétérinaire</dt><dd class="col-sm-9">Dr @Model.Veterinaire.NomComplet</dd>
+        <dt class="col-sm-3">Motif</dt><dd class="col-sm-9">@Model.Motif</dd>
+    </dl></div></div>
+<form asp-action="Cloturer" class="row g-3 bg-white p-4 rounded border">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    <div class="col-12"><label asp-for="Diagnostic" class="form-label"></label><textarea asp-for="Diagnostic" class="form-control" rows="3"></textarea><span asp-validation-for="Diagnostic" class="text-danger"></span></div>
+    <div class="col-12"><label asp-for="Traitement" class="form-label"></label><textarea asp-for="Traitement" class="form-control" rows="3"></textarea><span asp-validation-for="Traitement" class="text-danger"></span></div>
+    <div class="col-md-4"><label asp-for="MontantTotal" class="form-label"></label><input asp-for="MontantTotal" class="form-control" /><span asp-validation-for="MontantTotal" class="text-danger"></span></div>
+    <div class="col-12"><button type="submit" class="btn btn-success">Clôturer et facturer</button> <a asp-action="Index" class="btn btn-secondary">Retour</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
